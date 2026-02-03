@@ -1,0 +1,115 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx, amsfonts, amsmath, amssymb, , array, gensymb, quiver, mathtools, soul} % Required for inserting images
+
+% 1. LOAD PACKAGES
+\usepackage{amsthm}
+\usepackage[framemethod=default]{mdframed}
+\mdfsetup{linewidth=0.6pt} % Sets the line width for all mdframed boxes
+
+% 2. DEFINE STYLES AND ENVIRONMENTS
+% Style for theorems, lemmas, propositions (italic body)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+% Style for definitions, examples (upright body)
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition} % Also shares the theorem counter
+\newtheorem{recap}[theorem]{Recap}
+
+% 3. APPLY BOXES TO ALL ENVIRONMENTS
+\surroundwithmdframed{theorem}
+\surroundwithmdframed{lemma}
+\surroundwithmdframed{corollary}
+\surroundwithmdframed{proposition}
+\surroundwithmdframed{definition}
+\surroundwithmdframed{recap}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+
+\usepackage{minted}
+\usepackage{xcolor}   % optional, for colors
+\definecolor{codebg}{rgb}{0.95,0.95,0.95}
+
+\usepackage{setspace}
+\singlespacing
+
+\title{Analyzing The Laplace Transform and its Application Across Different Engineering Fields}
+
+\author{Scout Chen,  
+Gabin Ineza Rwigema}
+\date{December 2025}
+\begin{document}
+\section{Derivation of Laplace Transfroms for Trigonometric Identities}
+Recalling Euler's formula and its relation to the sin$(x)$ and $cos(x)$: 
+As argued by Blaszczyk and  Petiurenko, the sine and cosine functions can be expressed as functions of the Euler's formula (2022) as show below:
+\begin{align}
+&sin (\omega t) = \frac{e^{i\omega t}-e^{-i\omega t}}{2i}  \\
+&cos (\omega t) =  \frac{e^{i\omega t}+e^{-i\omega t}}{2} 
+\end{align}
+To find the Laplace transform of a sine function, let us apply the Laplace transform equation  on  $f(t) = sin(t)$
+\begin{align}
+    f(t) &= sin(\omega t)\\
+    \mathcal{L} \left[{f(t)}\right] &= \int_{0}^{\infty}sin (\omega t) e^{-st} dt
+    \end{align}
+Substituting eq(2) into eq(4):
+\begin{align}
+\int_{0}^{\infty} e^{-st} sin(t) dt 
+&= \int_{0}^{\infty}\left[ \frac{e^{i\omega t} - e^{-i\omega t}}{2i} \right]e^{-st}dt\\
+&=\frac{1}{2i}\left[-\int_{0}^{\infty}e^{-(i\omega+s)t}dt +\int_{0}^{\infty}e^{-(-i\omega+s)t}dt\right]\\
+&=  \frac{1}{2i}\left(\left[\frac{e^{-(i\omega+s)t}}{-(-i\omega+s)}\right]^{\infty} _{0}- \left[\frac{e^{-(-i\omega +s)t}}{-(i\omega+s)}\right]^{\infty}_{0}\right)\\
+&= \frac{1}{2i}\left(\left[0 -  \frac{1}{s+iw}\right] - \left[0 -  \frac{1}{s-iw}\right]\right)\\
+&=  \frac{1}{2i}\left(-\left[\frac{1}{s+iw}\right] + \left[\frac{1}{s-iw}\right]\right)\\
+&= \frac{-(s-iw)+(s+iw)}{2i (s +iw) (s-iw)}\\
+&= \frac{2iw}{2i (s^{2} -i^{2}w^2{})}\\
+\mathcal{L}[sint(wt)] &= \frac{w}{s^{2}+ w^{2}}
+\end{align}
+To find the the Laplace transform of the cosine function, we integrate by parts and rely on the Laplace transform of $ sin (wt)$ we just derived above.
+\begin{align}
+&\mathcal{L}[cos(wt)] =  \int_{0}^{\infty}cos (\omega t) e^{-st} dt
+\end{align}
+Let $u = cos(wt), du = -wsin(wt), dv = e^{-st}dt, v = -\frac{e^{-st}}{s}$
+\begin{align}
+\int_{0}^{\infty}cos (\omega t) e^{-st} dt &= -\left[\frac {e^{-st}cos (wt)}{s}\right]^{\infty}_{0} - \frac{w}{s}\int_{0}^{\infty} e^{-st}sin(wt) dt\\
+&= -\left[0 - \frac{1}{s}\right] - \frac{w}{s}\left[\frac{w}{s^{2}+ w^{2}}\right]\\
+&= \frac{1}{s}\left[-\frac{w^{2}}{s^{2}+ w^{2}}+ 1\right]\\
+&= \frac{1}{s}\left[\frac{s^{2}+w^{2}-w^{2}}{s^{2}+ w^{2}}\right]\\
+&= \frac{1}{s}\left[\frac{s^2}{s^{2}+ w^{2}}\right]\\
+\mathcal{L}[cos (wt)]&= \frac{s^2}{s^{2}+ w^{2}}
+\end{align}
+
+\textbf{Example:} State why $X(s) = \frac{1}{s} e^{s} $ cannot be the Laplace transform of some function x = x(t)\\
+\\
+\textbf{Solution}
+\\
+We prove by contradiction. Let us assume that function $x(t)$ has
+$X(s) =\frac{1}{s} e^{s}$ as its Laplace transform.\\ \\
+Using the Laplace transform's definition \, $\mathcal{L} [x(t)] \equiv \int_{0}^{\infty} x(t)e^{-st}dt \dots (1)$\\
+Let us use inverse transform to derive the potential function of x(t): \\
+\begin{equation*} 
+\mathcal{L} ^{-1} [X(s)] =
+\mathcal{L} ^{-1} [\frac{1}{s} e^{-(-1*s)}] \qquad \dots(1)
+\end{equation*}
+Referring to the inverse Laplace transform of a Heaviside function translated a units shared above on eq (1):
+\begin{equation*}
+\mathcal{L} ^{-1} [\frac{1}{s} e^{-(-1*s)}]   =
+\mathbf{H} {(t+1)}
+\end{equation*}
+Let's define the piecewise continuous function of $\mathbf{H} {(t+1)}$:
+\begin{equation*}
+\mathbf{H} {(t+1)} = 
+\begin{cases*}
+0 \qquad \qquad t<-1\\
+1 \qquad \qquad t \geq - 1
+\end{cases*}
+\end{equation*}
+We observe that $\mathbf{H} (t + 1)$ equals to 1, on the interval  $t \in [-1, 0)$ which contradicts the definition the Laplace transform of $x(t) = 0$ for $\forall t < 0$. \\
+Therefore, we reach a contradiction and conclude that $X(s)$ can not be an inverse Laplace transform of $x(t).$
+\begin{thebibliography}{99}
+\bibitem{(\text{(Błaszczyk & Petiurenko, 2022)}}
+\text{Błaszczyk,} P., \& Petiurenko, A. (2022). ''Euler’s Series for Sine And Cosine. An Interpretation in Nonstandard Analysis". \textit{arXiv (Cornell University)}. https://doi.org/10.48550/arxiv.2304.01353
+\end{thebibliography}
+\end{document}
